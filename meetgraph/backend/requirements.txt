@@ -7,5 +7,5 @@ pytest-asyncio
 httpx
 sqlalchemy
 python-multipart
-ladybug
+ladybug==0.18.3
 # Optional offline STT fallback (heavy, ~2GB): torch transformers

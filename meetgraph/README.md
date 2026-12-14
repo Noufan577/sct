@@ -85,4 +85,4 @@ From `meetgraph/backend`:
 - `backend/app/graph/store.py` - In-memory LadybugDB graph builder and Cypher queries
 - `backend/app/integrations/` - Clients for Meetily, Ollama, Sarvam, and wav2vec2
 - `frontend/index.html` - Single-file web interface
-- `scripts/` - Helper scripts for demo seeding, DB checks, and integration testing
+- `scripts/` - Helper scripts for demo seeding and database migrations

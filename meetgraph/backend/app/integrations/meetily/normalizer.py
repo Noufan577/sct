@@ -19,6 +19,8 @@ def _extract_names_from_text(segments: List[Dict[str, Any]]) -> Dict[str, str]:
     # Group text by speaker
     speaker_text: Dict[str, List[str]] = {}
     for seg in segments:
+        if not isinstance(seg, dict):
+            continue
         label = str(seg.get("detected_meeting_speaker_id") or seg.get("assigned_meeting_speaker_id") or seg.get("speaker") or "")
         if not label:
             continue
@@ -42,6 +44,8 @@ def _extract_names_from_text(segments: List[Dict[str, Any]]) -> Dict[str, str]:
     # Build an ordered list of (speaker_label, text) for context
     ordered = []
     for seg in segments:
+        if not isinstance(seg, dict):
+            continue
         label = str(seg.get("detected_meeting_speaker_id") or seg.get("assigned_meeting_speaker_id") or seg.get("speaker") or "")
         if label:
             ordered.append((label, seg.get("text") or ""))
@@ -102,7 +106,7 @@ def normalize_transcript(meeting_id: str, meetily_segments: List[Dict[str, Any]]
 
         # Use detected_meeting_speaker_id (a number) as the canonical label
         numeric_id = raw_segment.get("detected_meeting_speaker_id") or raw_segment.get("assigned_meeting_speaker_id")
-        speaker_label_raw = raw_segment.get("speaker") or str(numeric_id) if numeric_id is not None else None
+        speaker_label_raw = raw_segment.get("speaker") or (str(numeric_id) if numeric_id is not None else None)
         speaker_key = str(numeric_id) if numeric_id is not None else speaker_label_raw
 
         # Swap in the real name if we found one from the text

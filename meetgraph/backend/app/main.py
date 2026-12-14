@@ -8,7 +8,7 @@ from app.core.logging import logger
 from app.core.errors import validation_exception_handler, global_exception_handler
 import asyncio
 from datetime import datetime, timezone
-from app.db.database import SessionLocal
+from app.db.database import SessionLocal, init_db
 from app.db.models import CommitmentModel, CommitmentStatusHistory
 from app.services.email_service import EmailService
 
@@ -56,6 +56,7 @@ async def slipped_deadline_monitor():
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
+    init_db()
     logger.info(f"{settings.APP_NAME} backend starting in {settings.APP_ENV} mode")
     logger.info("Application initialized")
     

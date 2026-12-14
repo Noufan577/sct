@@ -114,7 +114,7 @@ def test_update_status_success():
 
 def test_update_status_invalid():
     ids = _seed_rahul_scenario()
-    response = client.patch(f"/api/timeline/commitments/{ids[0]}/status", params={"status": "DONE"})
+    response = client.patch(f"/api/timeline/commitments/{ids[0]}/status", params={"status": "INVALID_STATUS"})
     assert response.status_code == 422
 
 

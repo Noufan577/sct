@@ -59,7 +59,7 @@ When in doubt, REJECT. False negatives are far better than false positives.\
 # ──────────────────────────────────────────────────────────────────────
 
 # Minimum word count for a commitment description to be considered real
-_MIN_COMMITMENT_WORDS = 4
+_MIN_COMMITMENT_WORDS = 3
 
 # Patterns that indicate the commitment text is just conversational filler
 _REJECT_PATTERNS: List[re.Pattern] = [
